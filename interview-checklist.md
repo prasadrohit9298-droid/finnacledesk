@@ -35,11 +35,11 @@ Some answers come from what **you** built, and some from the full FinnacleDesk y
 
 For each question, write two or three sentences in your own words, with one real number or file name from your build.
 
-1.
+1. The chat page sends requests to the FastAPI server, which passes each message to `handler.handle()` and then `gemini_client.call_gemini()`; the handler returns the reply and usage to the page. The flow is simple, with one Gemini call per text message and no agent or tools. Each part has one clear job, making the request flow easier to understand and change.
 2.
 3.
-4.
+4. `call_gemini()` retries a failed Gemini request up to 3 attempts, with exponential waits of about 1 and 2 seconds between attempts. After the last failure it raises `GeminiAPIError`, which `handler.py` turns into an apology and a connection-issue step.
 5.
 6.
-7.
-8.
+7. The reply reports Gemini’s input, output, and total token counts and the call duration; the Module 1 fake-response test verifies 12 input, 5 output, and 17 total tokens. No real-call latency or cost number is recorded in the current build.
+8. I built the Module 1 Gemini call in `gemini_client.py`; the chat page, server, handler, CLI, and locked tests were provided. The audit records my review of the retry timing and error handling, and the project notes report that the Module 1 tests passed.
