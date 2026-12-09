@@ -39,7 +39,7 @@ For each question, write two or three sentences in your own words, with one real
 2. In Module 2, the desk retrieves up to 5 handbook passages by embedding the question and ranking by cosine similarity, then gives those passages to Gemini. `found_rule_ids()` only allows citations present in the retrieved passages.
 3.
 4. `call_gemini()` retries a failed Gemini request up to 3 attempts, with exponential waits of about 1 and 2 seconds between attempts. After the last failure it raises `GeminiAPIError`, which `handler.py` turns into an apology and a connection-issue step.
-5.
+5. In Module 1, Gemini receives the employee’s current message and FinnacleDesk’s instructions; the employee ID and saved chat history are not sent to it. The API keys stay in `.env`, and the project uses sample employee data, so this is appropriate for the module’s demo setup.
 6. `handbook_search.py` uses vector embeddings and cosine-distance ranking to return the top 5 relevant passages, so it can find matches by meaning. It also uses a set of retrieved rule IDs to filter citations and a set of already-seen IDs to remove duplicates while preserving reply order.
 7. The reply reports Gemini’s input, output, and total token counts and the call duration; the Module 1 fake-response test verifies 12 input, 5 output, and 17 total tokens. No real-call latency or cost number is recorded in the current build.
 8. I built the Gemini call in Module 1 and, in Module 2, added rule splitting in `build_index.py` and search filtering in `handbook_search.py`; the embedding and ChromaDB storage helpers and locked tests were provided. I followed the project’s G.U.I.D.E. steps and verified Module 2 indexed 12 rules and its tests reported 6 passed, 1 skipped.
