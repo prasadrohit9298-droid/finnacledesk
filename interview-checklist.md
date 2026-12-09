@@ -36,10 +36,10 @@ Some answers come from what **you** built, and some from the full FinnacleDesk y
 For each question, write two or three sentences in your own words, with one real number or file name from your build.
 
 1. The chat page sends requests to the FastAPI server, which passes each message to `handler.handle()` and then `gemini_client.call_gemini()`; the handler returns the reply and usage to the page. The flow is simple, with one Gemini call per text message and no agent or tools. Each part has one clear job, making the request flow easier to understand and change.
-2.
+2. In Module 2, the desk retrieves up to 5 handbook passages by embedding the question and ranking by cosine similarity, then gives those passages to Gemini. `found_rule_ids()` only allows citations present in the retrieved passages.
 3.
 4. `call_gemini()` retries a failed Gemini request up to 3 attempts, with exponential waits of about 1 and 2 seconds between attempts. After the last failure it raises `GeminiAPIError`, which `handler.py` turns into an apology and a connection-issue step.
 5.
-6.
+6. `handbook_search.py` uses vector embeddings and cosine-distance ranking to return the top 5 relevant passages, so it can find matches by meaning. It also uses a set of retrieved rule IDs to filter citations and a set of already-seen IDs to remove duplicates while preserving reply order.
 7. The reply reports Gemini’s input, output, and total token counts and the call duration; the Module 1 fake-response test verifies 12 input, 5 output, and 17 total tokens. No real-call latency or cost number is recorded in the current build.
-8. I built the Module 1 Gemini call in `gemini_client.py`; the chat page, server, handler, CLI, and locked tests were provided. The audit records my review of the retry timing and error handling, and the project notes report that the Module 1 tests passed.
+8. I built the Gemini call in Module 1 and, in Module 2, added rule splitting in `build_index.py` and search filtering in `handbook_search.py`; the embedding and ChromaDB storage helpers and locked tests were provided. I followed the project’s G.U.I.D.E. steps and verified Module 2 indexed 12 rules and its tests reported 6 passed, 1 skipped.
