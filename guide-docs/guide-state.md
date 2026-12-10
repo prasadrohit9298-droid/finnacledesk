@@ -1,7 +1,7 @@
 # G.U.I.D.E. State
 
-**Current stage:** Finish
-**Completed stages:** Start, Requirements, Execution plan, Code generation plan, Code and test run
+**Current stage:** Complete
+**Completed stages:** Start, Requirements, Execution plan, Code generation plan, Code and test run, Finish
 
 ## Discover
 - [x] Requirements
@@ -13,5 +13,5 @@
 - [x] Code and test run
 
 ## Deploy
-- [x] Finish (in progress)
+- [x] Finish
 
